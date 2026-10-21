@@ -26,6 +26,13 @@ menu "Drivers"
 		  Say Y here to enable support for timer drivers. Enabling this
 		  option alone won't add any code to the resulting binary.
 
+	config MEDIATEK_MT6735_SMP
+		bool "Support for MediaTek MT6735 SMP Fix"
+		depends on MT6735
+		default n
+		help
+			Say Y here to enable support for the MT6735 SMP Fix.
+
 source "drivers/timer/Kconfig"
 source "drivers/watchdog/Kconfig"
 
