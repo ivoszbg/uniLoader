@@ -310,6 +310,14 @@ menu "Device Support"
 		help
 		  Say Y if you want to include support for Samsung Galaxy S7
 
+	config SAMSUNG_J2LTE
+		bool "Support for Samsung Galaxy J2 (2016)"
+		default n
+		depends on EXYNOS_3475
+		help
+		  Say Y if you want to include arm32 support for Samsung
+		  Galaxy J2 (2016) (SM-J200G, j2lte)
+
 	config SAMSUNG_J4LTE
 		bool "Support for Samsung Galaxy J4"
 		default n

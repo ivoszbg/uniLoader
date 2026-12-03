@@ -1,0 +1,17 @@
+CONFIG_CROSS_COMPILE="arm-linux-gnueabihf-"
+CONFIG_LOGLEVEL=7
+# S-Boot loads the kernel blob directly and has no decompressor.
+# CONFIG_COMPRESS_GZIP is not set
+CONFIG_EMBED_LINUX=y
+CONFIG_TEXT_BASE=0x20008000
+CONFIG_PAYLOAD_ENTRY=0x21000000
+# Keep the initrd and DTB above the window the ARM zImage uses for its
+# own relocation (decompressed Image at 0x20008000..0x216a0000, then the
+# relocated compressed payload up to ~0x21fc0000).
+CONFIG_RAMDISK_ENTRY=0x23000000
+CONFIG_LIBFDT=y
+CONFIG_FDT_BUF_ADDR=0x22800000
+CONFIG_FDT_BUF_SIZE=131072
+CONFIG_SIMPLE_FB=y
+CONFIG_EXYNOS_3475=y
+CONFIG_SAMSUNG_J2LTE=y

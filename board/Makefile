@@ -42,6 +42,7 @@ lib-$(CONFIG_SAMSUNG_GTA3XL) += samsung/board-gta3xl.o
 lib-$(CONFIG_SAMSUNG_GTA4XL) += samsung/board-gta4xl.o
 lib-$(CONFIG_SAMSUNG_GTS8WIFI) += samsung/board-gts8wifi.o
 lib-$(CONFIG_SAMSUNG_HEROLTE) += samsung/board-herolte.o
+lib-$(CONFIG_SAMSUNG_J2LTE) += samsung/board-j2lte.o
 lib-$(CONFIG_SAMSUNG_J4LTE) += samsung/board-j4lte.o
 lib-$(CONFIG_SAMSUNG_J5LTE) += samsung/board-j5lte.o
 lib-$(CONFIG_SAMSUNG_JACKPOTLTE) += samsung/board-jackpotlte.o

@@ -69,6 +69,12 @@ config SONY
 		help
 		  Say Y if your device uses Samsung Exynos5515 SoC
 
+	config EXYNOS_3475
+		bool "Support for Exynos 3475"
+		select EXYNOS
+		help
+		  Say Y if your device uses Samsung Exynos3475 SoC
+
 	config EXYNOS_7420
 		bool "Support for Exynos 7420"
 		select EXYNOS
