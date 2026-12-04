@@ -466,7 +466,7 @@ menu "Device Support"
 		default n
 		depends on MT6768
 		help
-		  Say Y if you want to include support for Redmi Note 9
+		  Say Y if you want to include support for Redmi Note 9 (Q Vendor only)
 
 	config XIAOMI_MOON
 		bool "Support for Xiaomi Moon devices"

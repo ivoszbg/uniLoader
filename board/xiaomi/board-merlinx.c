@@ -4,8 +4,6 @@
  * Copyright (c) 2026 knukima <knukima@proton.me>
  *
  * This is a uniLoader board for xiaomi-merlinx (Redmi Note 9)
- * Tested on engineering fw (Android 10) and on V13.0.2.0.SJOMIXM (Android 12)
- *
  * Based on the xiaomi-blossom board
  */
 
@@ -46,6 +44,7 @@ static struct video_info merlinx_fb = {
 	.width = 1088, // the screen width is 1080px. Use 1088 for lines so they align to 4352 bytes
 	.height = 2340,
 	.stride = 4,
+    .scale = 2,
 	.address = (void *)0x7dcb0000
 };
 
