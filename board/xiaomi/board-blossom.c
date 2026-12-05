@@ -45,6 +45,7 @@ static struct video_info blossom_fb = {
 	.width = 736,
 	.height = 1600,
 	.stride = 4,
+	.scale = 1,
 	.address = (void *)0x7ec50000
 };
 
