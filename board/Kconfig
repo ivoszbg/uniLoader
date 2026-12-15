@@ -106,6 +106,13 @@ menu "Device Support"
 		help
 		  Say Y if you want to include support for Motorola Edge 30 fusion
 
+	config MYPHONE_BLADE3
+		bool "Support for myPhone Hammer blade 3"
+		default n
+		depends on MT6765
+		help
+		  Say Y if you want to include support for myPhone Hammer Blade 3
+
 	config NOKIA_ESSENTIAL
 		bool "Support for Nokia 3"
 		default n
