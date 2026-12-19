@@ -503,7 +503,12 @@ menu "Device Support"
 		depends on UMS9620
 		help
 		  Say Y if you want to include support for ZTE nubia Neo 2 5G
-
+	config MYPHONE_BLADE3
+		bool "Support for myPhone Hammer blade 3"
+		default n
+		depends on MT6765
+		help
+		  Say Y if you want to include support for myPhone Hammer Blade 3
 endmenu
 
 menu "Device Specific Addresses"
