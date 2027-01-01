@@ -19,7 +19,8 @@ extern void load_kernel_and_jump(unsigned int r0, unsigned int r1,
 #endif
 
 // From arch/<arch>/load-kernel.c
-void arch_load_kernel(void* kernel, void* dt, void* ramdisk);
+void arch_load_kernel(void* kernel, void* dt, void* ramdisk, void* kernel_dist,
+		      void* ramdisk_dist);
 
 void boot_kernel(void* dt, void* kernel, void* ramdisk);
 

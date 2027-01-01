@@ -14,12 +14,19 @@ struct board_ops {
 	int (*late_init)(void);
 };
 
+/* Longest available memory region, exclude uniLoader size from TEXT_BASE */
+struct memory {
+	void *start;
+	void *size;
+};
+
 struct board_data {
 	const char *name;
 	struct board_ops ops;
 	const struct device *devices;
 	size_t num_devices;
 	unsigned int quirks;
+	const struct memory *memory;
 };
 
 #endif /* BOARD_H_ */
