@@ -10,13 +10,6 @@
 
 #include <stdint.h>
 
-typedef struct _color {
-	unsigned char r;
-	unsigned char g;
-	unsigned char b;
-	unsigned char a;
-} color;
-
 #define FB_TEXT_TOP_PADDING	5
 
 typedef enum {
