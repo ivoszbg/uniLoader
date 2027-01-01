@@ -12,10 +12,10 @@ extern unsigned long ramdisk_size;
 
 #ifdef __aarch64__
 extern void load_kernel_and_jump(void* dtb, void* x1, void* x2, void* x3,
-                                 void* kernel);
+				 void* kernel);
 #elif __arm__
 extern void load_kernel_and_jump(unsigned int r0, unsigned int r1,
-                                 void* dtb_addr, void* kernel_entry);
+				 void* dtb_addr, void* kernel_entry);
 #endif
 
 // From arch/<arch>/load-kernel.c
