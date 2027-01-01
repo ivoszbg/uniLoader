@@ -13,6 +13,8 @@
 #include <lib/video/font.h>
 #include <lib/simplefb.h>
 
+#define FB_TEXT_TOP_PADDING	5
+
 typedef struct {
 	unsigned char r;
 	unsigned char g;
