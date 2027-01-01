@@ -44,7 +44,7 @@ static struct video_info merlinx_fb = {
 	.width = 1088, // the screen width is 1080px. Use 1088 for lines so they align to 4352 bytes
 	.height = 2340,
 	.stride = 4,
-    .scale = 2,
+	.scale = 2,
 	.address = (void *)0x7dcb0000
 };
 
