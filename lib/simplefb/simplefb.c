@@ -74,7 +74,7 @@ static void draw_pixel(volatile char *fb, int x, int y, int width, int stride,
 #define SCALED_FONTW (FONTW * fb_info->scale_f)
 #define SCALED_FONTH (FONTH * fb_info->scale_f)
 
-int get_font_scale_factor(void)
+static int get_font_scale_factor(void)
 {
 	if (!fb_info)
 		return 1;
@@ -103,7 +103,7 @@ int get_font_scale_factor(void)
 	return scale;
 }
 
-void __simplefb_raw_print(const char *text, int text_x, int text_y,
+static void __simplefb_raw_print(const char *text, int text_x, int text_y,
 			  color text_color)
 {
 	if (!fb_info) return;
