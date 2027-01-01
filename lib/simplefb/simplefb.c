@@ -13,6 +13,13 @@
 #include <lib/video/font.h>
 #include <lib/simplefb.h>
 
+typedef struct {
+	unsigned char r;
+	unsigned char g;
+	unsigned char b;
+	unsigned char a;
+} color;
+
 struct video_info *fb_info;
 
 static void clean_fbmem(void *fb, int width, int height, int stride)
