@@ -25,5 +25,4 @@ struct board_data board_ops = {
 	.name = "nothing-froggerpro",
 	.devices = froggerpro_devices,
 	.num_devices = ARRAY_SIZE(froggerpro_devices),
-	.quirks = 0
 };

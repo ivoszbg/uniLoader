@@ -26,5 +26,4 @@ struct board_data board_ops = {
 	.name = "sony-psvita",
 	.devices = vita_devices,
 	.num_devices = ARRAY_SIZE(vita_devices),
-	.quirks = 0
 };

@@ -54,5 +54,4 @@ void uart_puts(const char *s)
 
 struct board_data board_ops = {
 	.name = "google-taimen",
-	.quirks = 0
 };

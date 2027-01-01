@@ -26,5 +26,4 @@ struct board_data board_ops = {
 	.name = "xiaomi-begonia",
 	.devices = begonia_r_devices,
 	.num_devices = ARRAY_SIZE(begonia_r_devices),
-	.quirks = 0
 };

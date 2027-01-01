@@ -47,5 +47,4 @@ struct board_data board_ops = {
 	},
 	.devices = kodiak_devices,
 	.num_devices = ARRAY_SIZE(kodiak_devices),
-	.quirks = 0,
 };

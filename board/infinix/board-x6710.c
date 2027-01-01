@@ -24,5 +24,4 @@ struct board_data board_ops = {
 	.name = "infinix-x6710",
 	.devices = x6710_devices,
 	.num_devices = ARRAY_SIZE(x6710_devices),
-	.quirks = 0
 };

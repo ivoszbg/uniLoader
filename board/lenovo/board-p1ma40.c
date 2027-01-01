@@ -27,5 +27,4 @@ struct board_data board_ops = {
 	.name = "lenovo-p1ma40",
 	.devices = p1ma40_devices,
 	.num_devices = ARRAY_SIZE(p1ma40_devices),
-	.quirks = 0
 };

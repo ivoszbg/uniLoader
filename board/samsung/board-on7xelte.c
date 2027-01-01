@@ -24,5 +24,4 @@ struct board_data board_ops = {
 	.name = "samsung-on7xelte",
 	.devices = on7xelte_devices,
 	.num_devices = ARRAY_SIZE(on7xelte_devices),
-	.quirks = 0
 };

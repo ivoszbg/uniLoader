@@ -27,5 +27,4 @@ struct board_data board_ops = {
 	.name = "nothing-pong",
 	.devices = pong_devices,
 	.num_devices = ARRAY_SIZE(pong_devices),
-	.quirks = 0
 };

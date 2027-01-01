@@ -25,5 +25,4 @@ struct board_data board_ops = {
 	.name = "nothing-spacewar",
 	.devices = spacewar_devices,
 	.num_devices = ARRAY_SIZE(spacewar_devices),
-	.quirks = 0
 };

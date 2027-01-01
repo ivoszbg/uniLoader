@@ -39,5 +39,4 @@ void uart_puts(const char *s)
 
 struct board_data board_ops = {
 	.name = "amazon-paperwhite3",
-	.quirks = 0
 };

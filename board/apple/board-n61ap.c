@@ -24,5 +24,4 @@ struct board_data board_ops = {
 	.name = "apple-iphone6",
 	.devices = n61ap_devices,
 	.num_devices = ARRAY_SIZE(n61ap_devices),
-	.quirks = 0
 };

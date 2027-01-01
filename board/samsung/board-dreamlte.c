@@ -142,5 +142,4 @@ struct board_data board_ops = {
 	},
 	.devices = dreamlte_devices,
 	.num_devices = ARRAY_SIZE(dreamlte_devices),
-	.quirks = 0
 };

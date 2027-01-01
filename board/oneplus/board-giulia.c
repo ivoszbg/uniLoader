@@ -26,5 +26,4 @@ struct board_data board_ops = {
 	.name = "oneplus-giulia",
 	.devices = giulia_devices,
 	.num_devices = ARRAY_SIZE(giulia_devices),
-	.quirks = 0
 };

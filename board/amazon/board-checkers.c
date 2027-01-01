@@ -25,5 +25,4 @@ struct board_data board_ops = {
 	.name = "amazon-checkers",
 	.devices = checkers_devices,
 	.num_devices = ARRAY_SIZE(checkers_devices),
-	.quirks = 0,
 };

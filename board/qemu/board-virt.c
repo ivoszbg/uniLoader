@@ -27,5 +27,4 @@ void uart_puts(const char *s)
 
 struct board_data board_ops = {
 	.name = "qemu-virt",
-	.quirks = 0
 };

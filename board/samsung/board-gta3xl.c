@@ -38,5 +38,4 @@ struct board_data board_ops = {
 	},
 	.devices = gta3xl_devices,
 	.num_devices = ARRAY_SIZE(gta3xl_devices),
-	.quirks = 0
 };

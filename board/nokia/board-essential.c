@@ -32,5 +32,4 @@ struct board_data board_ops = {
 	.name = "nokia-essential",
 	.devices = essential_devices,
 	.num_devices = ARRAY_SIZE(essential_devices),
-	.quirks = 0
 };

@@ -24,5 +24,4 @@ struct board_data board_ops = {
 	.name = "htc-v36bml_dugl",
 	.devices = v36bml_devices,
 	.num_devices = ARRAY_SIZE(v36bml_devices),
-	.quirks = 0
 };

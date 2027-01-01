@@ -9,5 +9,4 @@
 
 struct board_data board_ops = {
 	.name = "samsung-b2q",
-	.quirks = 0
 };
