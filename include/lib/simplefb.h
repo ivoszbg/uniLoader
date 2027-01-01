@@ -38,9 +38,4 @@ struct video_info {
 	void *address;
 };
 
-typedef struct _font_params {
-	int width;
-	int height;
-} font_params;
-
 #endif // SIMPLEFB_H_
