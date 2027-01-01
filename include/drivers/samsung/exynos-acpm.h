@@ -65,11 +65,11 @@ void spmi_bulk_write(void *reg_base, unsigned char sid, unsigned char type, unsi
 #endif
 
 enum mfd_func {
-        FUNC_READ,
-        FUNC_WRITE,
-        FUNC_UPDATE,
-        FUNC_BULK_READ,
-        FUNC_BULK_WRITE,
+	FUNC_READ,
+	FUNC_WRITE,
+	FUNC_UPDATE,
+	FUNC_BULK_READ,
+	FUNC_BULK_WRITE,
 };
 
 #endif /* EXYNOS_ACPM_H_ */
