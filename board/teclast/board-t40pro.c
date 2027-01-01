@@ -18,7 +18,7 @@ static struct video_info t40pro_fb = {
 };
 
 static const struct device t40pro_devices[] = {
-       { "simplefb", &t40pro_fb, "fb" },
+	{ "simplefb", &t40pro_fb, "fb" },
 };
 
 struct board_data board_ops = {
