@@ -17,7 +17,7 @@ static struct video_info rmx5303_fb = {
 };
 
 static const struct device rmx5303_devices[] = {
-       { "simplefb", &rmx5303_fb, "fb" },
+	{ "simplefb", &rmx5303_fb, "fb" },
 };
 
 struct board_data board_ops = {
