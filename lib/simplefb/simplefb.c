@@ -217,8 +217,7 @@ static int simplefb_probe(const struct device *dev)
 	fb_info->scale_f = get_font_scale_factor();
 
 	console_register(&simplefb_console);
-	printk(KERN_INFO, "simplefb: ready (%dx%d)\n",
-	       fb_info->width, fb_info->height);
+	dev_info(dev, "ready (%dx%d)\n", fb_info->width, fb_info->height);
 
 	return 0;
 }
