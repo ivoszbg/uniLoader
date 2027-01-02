@@ -44,7 +44,7 @@ static int cpuxgpt_init(const struct device *dev)
 	val = mcusys_readl(cpuxgpt_mcusys, CPUX_IDX_GLOBAL_CTRL);
 	mcusys_writel(val | CPUX_ENABLE, cpuxgpt_mcusys, CPUX_IDX_GLOBAL_CTRL);
 
-	printk(KERN_INFO, "cpuxgpt: ready\n");
+	dev_info(dev, "ready\n");
 
 	return 0;
 }
