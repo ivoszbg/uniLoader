@@ -23,12 +23,12 @@
 #define CPUX_CLK_DIV4        (1 << 10)
 #define CPUX_IDX_GLOBAL_IRQ  0x30
 
-static int cpuxgpt_init(void *data)
+static int cpuxgpt_init(const struct device *dev)
 {
 	uint32_t val;
 
 	struct mcusys_params cpuxgpt_mcusys = {
-		.address = (phys_addr_t) data,
+		.address = (phys_addr_t)dev->plat_data,
 		.con_reg = CPUX_CON_REG,
 		.idx_reg = CPUX_IDX_REG,
 	};
@@ -44,7 +44,7 @@ static int cpuxgpt_init(void *data)
 	val = mcusys_readl(cpuxgpt_mcusys, CPUX_IDX_GLOBAL_CTRL);
 	mcusys_writel(val | CPUX_ENABLE, cpuxgpt_mcusys, CPUX_IDX_GLOBAL_CTRL);
 
-	printk(KERN_INFO, "cpuxgpt: ready\n");
+	dev_info(dev, "ready\n");
 
 	return 0;
 }

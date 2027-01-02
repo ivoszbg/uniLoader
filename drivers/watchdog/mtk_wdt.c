@@ -14,20 +14,18 @@
 #define WDT_MODE_KEY		0x22000000
 #define WDT_MODE_EN		(1 << 0)
 
-static int mtk_wdt_init(void *data)
+static int mtk_wdt_init(const struct device *dev)
 {
-	volatile unsigned int* base;
+	volatile unsigned int* base = (volatile unsigned int *)dev->plat_data;
 	uint32_t reg;
 
-	if (!data)
+	if (!base)
 		return -1;
 
 #ifndef CONFIG_WDT_DISABLE_ON_BOOT
-	printk(KERN_INFO, "%s: probed, not disabling watchdog.\n", __func__);
+	dev_info(dev, "probed, not disabling watchdog.\n");
 	return 0;
 #endif
-
-	base = (volatile unsigned int *)data;
 
 	reg = readl((void*)base);
 	if (reg & WDT_MODE_EN)
@@ -35,10 +33,10 @@ static int mtk_wdt_init(void *data)
 		reg &= ~WDT_MODE_EN;
 		reg |= WDT_MODE_KEY;
 		writel(reg, (void*)base);
-		printk(KERN_INFO, "%s: disabled watchdog timer.\n", __func__);
+		dev_info(dev, "disabled watchdog timer.\n");
 	}
 	else
-		printk(KERN_ERR, "%s: watchdog is already disabled.\n", __func__);
+		dev_err(dev, "%s: watchdog is already disabled.\n");
 
 	return 0;
 }

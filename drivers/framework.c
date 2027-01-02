@@ -37,6 +37,6 @@ void driver_probe_all(const struct device *devices, size_t count)
 		const struct driver *drv = driver_find(devices[i].driver_name);
 
 		if (drv)
-			drv->probe(devices[i].plat_data);
+			drv->probe(&devices[i]);
 	}
 }

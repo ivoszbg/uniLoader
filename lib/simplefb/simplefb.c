@@ -207,9 +207,9 @@ static const struct console simplefb_console = {
 	.write = simplefb_console_write,
 };
 
-static int simplefb_probe(void *data)
+static int simplefb_probe(const struct device *dev)
 {
-	fb_info = data;
+	fb_info = dev->plat_data;
 
 	clean_fbmem((char*)fb_info->address, fb_info->width, fb_info->height,
 		 fb_info->stride);
@@ -217,8 +217,7 @@ static int simplefb_probe(void *data)
 	fb_info->scale_f = get_font_scale_factor();
 
 	console_register(&simplefb_console);
-	printk(KERN_INFO, "simplefb: ready (%dx%d)\n",
-	       fb_info->width, fb_info->height);
+	dev_info(dev, "ready (%dx%d)\n", fb_info->width, fb_info->height);
 
 	return 0;
 }

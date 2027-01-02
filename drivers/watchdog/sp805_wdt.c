@@ -15,19 +15,17 @@
 #define SP805_WDT_UNLOCK_KEY  0x1ACCE551U
 #define SP805_WDT_LOCK_KEY    0x00000001U
 
-static int sp805_wdt_init(void *data)
+static int sp805_wdt_init(const struct device *dev)
 {
-	volatile unsigned int* base;
+	volatile unsigned int* base = (volatile unsigned int *)dev->plat_data;
 
-	if (!data)
+	if (!base)
 		return -1;
 
 #ifndef CONFIG_WDT_DISABLE_ON_BOOT
-	printk(KERN_INFO, "%s: probed, not disabling watchdog.\n", __func__);
+	dev_info(dev, "probed, not disabling watchdog.\n");
 	return 0;
 #endif
-
-	base = (volatile unsigned int *)data;
 
 	volatile unsigned int *wdt_control =
 		(volatile unsigned int *)(base + SP805_WDTCONTROL);
