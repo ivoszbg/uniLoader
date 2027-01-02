@@ -7,11 +7,12 @@
 #include <main/boot.h>
 #include <string.h>
 
-void arch_load_kernel(void* kernel, void* dt, void* ramdisk)
+void arch_load_kernel(void* kernel, void* dt, void* ramdisk, void* kernel_dist,
+		      void* ramdisk_dist)
 {
-	memcpy((void*)CONFIG_PAYLOAD_ENTRY, kernel, (unsigned long) kernel_size);
+	memcpy(kernel_dist, kernel, (unsigned long) kernel_size);
 #ifndef CONFIG_RAMDISK_NO_COPY
-	memcpy((void*)CONFIG_RAMDISK_ENTRY, ramdisk, (unsigned long) ramdisk_size);
+	memcpy(ramdisk_dist, ramdisk, (unsigned long) ramdisk_size);
 #endif
-	load_kernel_and_jump(0, 0, dt, (void*)CONFIG_PAYLOAD_ENTRY);
+	load_kernel_and_jump(0, 0, dt, kernel_dist);
 }
