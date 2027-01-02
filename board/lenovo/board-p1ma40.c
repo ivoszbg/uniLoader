@@ -3,11 +3,14 @@
  * Copyright (c) 2026, Kaloyan Donev <donevkaloyan@gmail.com>
  */
 
+#include <main/main.h>
 #include <board.h>
 #include <util.h>
 #include <drivers/framework.h>
 #include <lib/simplefb.h>
+#include <stdint.h>
 
+#define SPM_BASE    0x10000000
 #define TOPRGU_BASE 0x10212000
 
 static struct video_info p1ma40_fb = {
@@ -21,6 +24,7 @@ static struct video_info p1ma40_fb = {
 static const struct device p1ma40_devices[] = {
 	{ "mediatek,wdt", (void *)TOPRGU_BASE, "wdt0" },
 	{ "simplefb", &p1ma40_fb, "fb" },
+	{ "mediatek,mt6735-smp-fix", (void *)SPM_BASE, "smp-fix" },
 };
 
 struct board_data board_ops = {

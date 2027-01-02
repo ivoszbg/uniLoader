@@ -10,6 +10,8 @@
 extern unsigned long kernel_size;
 extern unsigned long ramdisk_size;
 
+void *board_get_dtb(void);
+
 #ifdef __aarch64__
 extern void load_kernel_and_jump(void* dtb, void* x1, void* x2, void* x3,
 				 void* kernel);
