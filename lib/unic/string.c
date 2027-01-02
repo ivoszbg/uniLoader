@@ -6,6 +6,181 @@
 #include "stdbool.h"
 #include "string.h"
 
+void *memcpy(void *dst, const void *src, size_t n)
+{
+    uint8_t *d = (uint8_t *)dst;
+    const uint8_t *s = (const uint8_t *)src;
+    uintptr_t diff = (uintptr_t)d ^ (uintptr_t)s;
+
+    if ((diff & 1) == 0) {
+        if (n >= 1 && ((uintptr_t)d & 1)) {
+            *d++ = *s++;
+            n -= 1;
+        }
+        if ((diff & 2) == 0) {
+            if (n >= 2 && ((uintptr_t)d & 2)) {
+                *(uint16_t *)d = *(const uint16_t *)s;
+                d += 2;
+                s += 2;
+                n -= 2;
+            }
+#ifdef __aarch64__
+            if ((diff & 4) == 0) {
+                if (n >= 4 && ((uintptr_t)d & 4)) {
+                    *(uint32_t *)d = *(const uint32_t *)s;
+                    d += 4;
+                    s += 4;
+                    n -= 4;
+                }
+
+                uint64_t *wd = (uint64_t *)d;
+                const uint64_t *ws = (const uint64_t *)s;
+                while (n >= 32) {
+                    *wd++ = *ws++;
+                    *wd++ = *ws++;
+                    *wd++ = *ws++;
+                    *wd++ = *ws++;
+                    n -= 32;
+                }
+                while (n >= 8) {
+                    *wd++ = *ws++;
+                    n -= 8;
+                }
+                d = (uint8_t *)wd;
+                s = (const uint8_t *)ws;
+            }
+            if (n >= 4 && (((uintptr_t)d | (uintptr_t)s) & 3) == 0) {
+                *(uint32_t *)d = *(const uint32_t *)s;
+                d += 4;
+                s += 4;
+                n -= 4;
+            }
+#elif defined(__arm__)
+            uint32_t *wd = (uint32_t *)d;
+            const uint32_t *ws = (const uint32_t *)s;
+            while (n >= 16) {
+                *wd++ = *ws++;
+                *wd++ = *ws++;
+                *wd++ = *ws++;
+                *wd++ = *ws++;
+                n -= 16;
+            }
+            while (n >= 4) {
+                *wd++ = *ws++;
+                n -= 4;
+            }
+            d = (uint8_t *)wd;
+            s = (const uint8_t *)ws;
+#endif
+        }
+        if (n >= 2 && (((uintptr_t)d | (uintptr_t)s) & 1) == 0) {
+            *(uint16_t *)d = *(const uint16_t *)s;
+            d += 2;
+            s += 2;
+            n -= 2;
+        }
+    }
+
+    while (n--) {
+        *d++ = *s++;
+    }
+
+    return dst;
+}
+
+void *memmove(void *dst, const void *src, size_t n)
+{
+    uint8_t *d = (uint8_t *)dst;
+    const uint8_t *s = (const uint8_t *)src;
+
+    if (d == s || n == 0) {
+        return dst;
+    }
+
+    if (d < s || d >= s + n) {
+        return memcpy(dst, src, n);
+    }
+
+    d += n;
+    s += n;
+    uintptr_t diff = (uintptr_t)d ^ (uintptr_t)s;
+
+    if ((diff & 1) == 0) {
+        if (n >= 1 && ((uintptr_t)d & 1)) {
+            *--d = *--s;
+            n -= 1;
+        }
+        if ((diff & 2) == 0) {
+            if (n >= 2 && ((uintptr_t)d & 2)) {
+                d -= 2;
+                s -= 2;
+                *(uint16_t *)d = *(const uint16_t *)s;
+                n -= 2;
+            }
+#ifdef __aarch64__
+            if ((diff & 4) == 0) {
+                if (n >= 4 && ((uintptr_t)d & 4)) {
+                    d -= 4;
+                    s -= 4;
+                    *(uint32_t *)d = *(const uint32_t *)s;
+                    n -= 4;
+                }
+
+                uint64_t *wd = (uint64_t *)d;
+                const uint64_t *ws = (const uint64_t *)s;
+                while (n >= 32) {
+                    *--wd = *--ws;
+                    *--wd = *--ws;
+                    *--wd = *--ws;
+                    *--wd = *--ws;
+                    n -= 32;
+                }
+                while (n >= 8) {
+                    *--wd = *--ws;
+                    n -= 8;
+                }
+                d = (uint8_t *)wd;
+                s = (const uint8_t *)ws;
+            }
+            if (n >= 4 && (((uintptr_t)d | (uintptr_t)s) & 3) == 0) {
+                d -= 4;
+                s -= 4;
+                *(uint32_t *)d = *(const uint32_t *)s;
+                n -= 4;
+            }
+#elif defined(__arm__)
+            uint32_t *wd = (uint32_t *)d;
+            const uint32_t *ws = (const uint32_t *)s;
+            while (n >= 16) {
+                *--wd = *--ws;
+                *--wd = *--ws;
+                *--wd = *--ws;
+                *--wd = *--ws;
+                n -= 16;
+            }
+            while (n >= 4) {
+                *--wd = *--ws;
+                n -= 4;
+            }
+            d = (uint8_t *)wd;
+            s = (const uint8_t *)ws;
+#endif
+        }
+        if (n >= 2 && (((uintptr_t)d | (uintptr_t)s) & 1) == 0) {
+            d -= 2;
+            s -= 2;
+            *(uint16_t *)d = *(const uint16_t *)s;
+            n -= 2;
+        }
+    }
+
+    while (n--) {
+        *--d = *--s;
+    }
+
+    return dst;
+}
+
 void *memset (void *m, int c, size_t n)
 {
 	char *s = (char *) m;

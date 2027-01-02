@@ -14,6 +14,8 @@
 #define TOO_SMALL(LEN) ((LEN) < LBLOCKSIZE)
 
 // C-driven unoptimized functions
+void *memcpy(void *dst, const void *src, size_t n);
+void *memmove(void *dst, const void *src, size_t n);
 int memcmp (const void *s1, const void *s2, size_t n);
 void *memchr (const void *s, int c, size_t n);
 char *strcpy (char *s1, const char *s2);
@@ -98,19 +100,6 @@ static void *__optimized_memcpy (void *dst0, const void *src0, size_t len0)
 		*dst++ = *src++;
 	return dst0;
 }
-
-// Assembly-driven functions
-#ifdef __aarch64__
-
-void *memcpy (void *__restrict, const void *__restrict, size_t);
-void *memmove (void *, const void *, size_t);
-
-#elif __arm__
-
-void *__memcpy_arm (void *__restrict, const void *__restrict, size_t);
-#define memcpy __memcpy_arm
-
-#endif
 
 static inline int tolower (int c)
 {
