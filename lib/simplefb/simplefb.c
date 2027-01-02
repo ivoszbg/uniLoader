@@ -207,9 +207,9 @@ static const struct console simplefb_console = {
 	.write = simplefb_console_write,
 };
 
-static int simplefb_probe(void *data)
+static int simplefb_probe(const struct device *dev)
 {
-	fb_info = data;
+	fb_info = dev->plat_data;
 
 	clean_fbmem((char*)fb_info->address, fb_info->width, fb_info->height,
 		 fb_info->stride);

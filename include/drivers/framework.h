@@ -8,15 +8,15 @@
 
 #include <stddef.h>
 
-struct driver {
-	const char *name;
-	int (*probe)(void *plat_data);
-};
-
 struct device {
 	const char *driver_name;
 	void *plat_data;
 	const char *label;
+};
+
+struct driver {
+	const char *name;
+	int (*probe)(const struct device *dev);
 };
 
 #define DRIVER_REGISTER(_name, _probe_fn)				\
