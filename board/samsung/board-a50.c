@@ -26,5 +26,4 @@ struct board_data board_ops = {
 	.name = "samsung-a50",
 	.devices = a50_devices,
 	.num_devices = ARRAY_SIZE(a50_devices),
-	.quirks = 0
 };

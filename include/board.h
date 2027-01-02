@@ -19,7 +19,6 @@ struct board_data {
 	struct board_ops ops;
 	const struct device *devices;
 	size_t num_devices;
-	unsigned int quirks;
 };
 
 #endif /* BOARD_H_ */

@@ -38,5 +38,4 @@ struct board_data board_ops = {
 	},
 	.devices = a30_devices,
 	.num_devices = ARRAY_SIZE(a30_devices),
-	.quirks = 0
 };

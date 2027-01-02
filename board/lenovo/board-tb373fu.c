@@ -27,5 +27,4 @@ struct board_data board_ops = {
 	.name = "lenovo-tb373fu",
 	.devices = tb373fu_devices,
 	.num_devices = ARRAY_SIZE(tb373fu_devices),
-	.quirks = 0
 };

@@ -57,5 +57,4 @@ struct board_data board_ops = {
 	.name = "xiaomi-blossom",
 	.devices = blossom_devices,
 	.num_devices = ARRAY_SIZE(blossom_devices),
-	.quirks = 0
 };

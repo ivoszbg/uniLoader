@@ -48,5 +48,4 @@ struct board_data board_ops = {
 	},
 	.devices = j5lte_devices,
 	.num_devices = ARRAY_SIZE(j5lte_devices),
-	.quirks = 0
 };

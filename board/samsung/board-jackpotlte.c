@@ -39,5 +39,4 @@ struct board_data board_ops = {
 	},
 	.devices = jackpotlte_devices,
 	.num_devices = ARRAY_SIZE(jackpotlte_devices),
-	.quirks = 0
 };

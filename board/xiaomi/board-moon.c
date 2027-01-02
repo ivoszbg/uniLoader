@@ -34,5 +34,4 @@ void uart_puts(const char *s)
 
 struct board_data board_ops = {
 	.name = "xiaomi-moon",
-	.quirks = 0
 };

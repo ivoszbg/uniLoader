@@ -40,5 +40,4 @@ struct board_data board_ops = {
 	},
 	.devices = starlte_devices,
 	.num_devices = ARRAY_SIZE(starlte_devices),
-	.quirks = 0
 };

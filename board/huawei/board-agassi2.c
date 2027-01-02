@@ -30,5 +30,4 @@ struct board_data board_ops = {
 	.name = "huawei-agassi2",
 	.devices = agassi2_devices,
 	.num_devices = ARRAY_SIZE(agassi2_devices),
-	.quirks = 0
 };

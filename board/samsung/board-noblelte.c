@@ -39,5 +39,4 @@ struct board_data board_ops = {
 	},
 	.devices = noblelte_devices,
 	.num_devices = ARRAY_SIZE(noblelte_devices),
-	.quirks = 0
 };

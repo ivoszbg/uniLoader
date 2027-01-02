@@ -25,5 +25,4 @@ struct board_data board_ops = {
 	.name = "motorola-tundra",
 	.devices = tundra_devices,
 	.num_devices = ARRAY_SIZE(tundra_devices),
-	.quirks = 0
 };

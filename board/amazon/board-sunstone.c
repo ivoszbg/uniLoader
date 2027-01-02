@@ -26,5 +26,4 @@ struct board_data board_ops = {
 	.name = "amazon-sunstone",
 	.devices = sunstone_devices,
 	.num_devices = ARRAY_SIZE(sunstone_devices),
-	.quirks = 0,
 };

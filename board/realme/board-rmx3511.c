@@ -24,5 +24,4 @@ struct board_data board_ops = {
 	.name = "realme-rmx3511",
 	.devices = rmx3511_devices,
 	.num_devices = ARRAY_SIZE(rmx3511_devices),
-	.quirks = 0
 };

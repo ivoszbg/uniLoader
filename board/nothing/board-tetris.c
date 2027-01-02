@@ -42,5 +42,4 @@ static const struct device tetris_devices[] = {
 struct board_data board_ops = {
 	.name = "cmf-phone-1",
 	.devices = tetris_devices,
-	.quirks = 0
 };

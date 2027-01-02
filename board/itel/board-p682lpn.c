@@ -106,5 +106,4 @@ struct board_data board_ops = {
 	},
 	.devices = p682lpn_devices,
 	.num_devices = ARRAY_SIZE(p682lpn_devices),
-	.quirks = 0
 };

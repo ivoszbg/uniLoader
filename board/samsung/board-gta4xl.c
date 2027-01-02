@@ -25,5 +25,4 @@ struct board_data board_ops = {
 	.name = "samsung-gta4xl",
 	.devices = gta4xl_devices,
 	.num_devices = ARRAY_SIZE(gta4xl_devices),
-	.quirks = 0
 };

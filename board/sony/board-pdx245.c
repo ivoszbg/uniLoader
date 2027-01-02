@@ -28,5 +28,4 @@ struct board_data board_ops = {
 	.name = "sony-pdx245",
 	.devices = pdx245_devices,
 	.num_devices = ARRAY_SIZE(pdx245_devices),
-	.quirks = 0
 };
