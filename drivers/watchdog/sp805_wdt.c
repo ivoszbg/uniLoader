@@ -23,7 +23,7 @@ static int sp805_wdt_init(const struct device *dev)
 		return -1;
 
 #ifndef CONFIG_WDT_DISABLE_ON_BOOT
-	printk(KERN_INFO, "%s: probed, not disabling watchdog.\n", __func__);
+	dev_info(dev, "probed, not disabling watchdog.\n");
 	return 0;
 #endif
 
